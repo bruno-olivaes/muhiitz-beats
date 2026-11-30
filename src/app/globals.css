@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent-rgb: 220 38 38;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #070709;
+  color: #f4f4f5;
+}
+
+/* Custom sleek dark scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d11;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f4e;
+}
+
+@keyframes eq-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar-1 {
+  animation: eq-bar 0.7s ease-in-out infinite;
+}
+
+.eq-bar-2 {
+  animation: eq-bar 0.55s ease-in-out infinite 0.15s;
+}
+
+.eq-bar-3 {
+  animation: eq-bar 0.8s ease-in-out infinite 0.3s;
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600">
+  <defs>
+    <radialGradient id="g" cx="30%" cy="25%" r="85%">
+      <stop offset="0%" stop-color="#e11d48" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#09090b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#050507" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="600" fill="#050507"/>
+  <rect width="600" height="600" fill="url(#g)"/>
+  <g stroke="rgba(255,255,255,0.06)" stroke-width="1">
+    <line x1="0" y1="150" x2="600" y2="150"/>
+    <line x1="0" y1="300" x2="600" y2="300"/>
+    <line x1="0" y1="450" x2="600" y2="450"/>
+    <line x1="150" y1="0" x2="150" y2="600"/>
+    <line x1="300" y1="0" x2="300" y2="600"/>
+    <line x1="450" y1="0" x2="450" y2="600"/>
+  </g>
+  <circle cx="300" cy="270" r="115" fill="none" stroke="#e11d48" stroke-width="3" stroke-opacity="0.7"/>
+  <circle cx="300" cy="270" r="65" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <circle cx="300" cy="270" r="14" fill="#e11d48"/>
+  <text x="44" y="68" fill="rgba(255,255,255,0.75)" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">MUHIITZ PROD.</text>
+  <text x="556" y="68" text-anchor="end" fill="#e11d48" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="2">144 BPM • F#m</text>
+  <text x="44" y="512" fill="#ffffff" font-family="Arial, sans-serif" font-size="40" font-weight="900" letter-spacing="1">MADRUGADA POA</text>
+  <text x="44" y="548" fill="rgba(255,255,255,0.65)" font-family="Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="4">DRILL</text>
+</svg>
