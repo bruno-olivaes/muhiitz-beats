@@ -73,7 +73,23 @@ Copie `.env.example` para `.env.local` e preencha as credenciais abaixo:
 
 ---
 
-## 3. Scripts Úteis
+## 3. Colocar Online Grátis Agora (GitHub + Vercel)
+
+Você pode publicar uma versão funcional na hora (com os 6 beats demo, player, carrinho, combos, simulador de Pix/Cartão e Painel ADM) sem pagar nada de servidor ou banco:
+
+1. Crie um repositório vazio no seu GitHub (ex.: `muhiitz-beats`).
+2. Envie o projeto local para o GitHub:
+   ```bash
+   git remote add origin https://github.com/SEU-USUARIO/muhiitz-beats.git
+   git push -u origin main
+   ```
+3. Acesse [vercel.com](https://vercel.com), clique em **Add New → Project**, selecione o repositório `muhiitz-beats` e clique em **Deploy**.
+4. Em poucos segundos você terá um link público gratuito (`https://muhiitz-beats.vercel.app`) para enviar ao cliente.
+5. **Domínio próprio (opcional):** quando quiser tirar `.vercel.app`, conecte um domínio próprio direto nas configurações da Vercel com SSL grátis. No Brasil, o `.com.br` pelo [Registro.br](https://registro.br) (~R$ 40/ano) costuma ser mais barato que `.net` ou `.com`.
+
+---
+
+## 4. Scripts Úteis
 
 - `npm test` — executa os testes unitários do motor de preços (combos, cupons, exclusivas)
 - `npm run typecheck` — checagem estrita de TypeScript

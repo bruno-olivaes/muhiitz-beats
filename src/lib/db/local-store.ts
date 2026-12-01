@@ -1,4 +1,5 @@
 import fs from 'fs/promises';
+import os from 'os';
 import path from 'path';
 import crypto from 'crypto';
 import { createInitialSeed, type LocalDatabaseState, type LocalUserRecord } from './seed';
@@ -15,27 +16,48 @@ import type {
   UserProfile,
 } from '@/types';
 
-const STORE_PATH = path.join(process.cwd(), 'data', 'local-store.json');
+const STORE_PATH = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'muhiitz-local-store.json')
+  : path.join(process.cwd(), 'data', 'local-store.json');
+
+declare global {
+  var __muhiitzLocalStore: LocalDatabaseState | undefined;
+}
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
 async function ensureStore(): Promise<LocalDatabaseState> {
+  if (globalThis.__muhiitzLocalStore) {
+    return globalThis.__muhiitzLocalStore;
+  }
   try {
     const raw = await fs.readFile(STORE_PATH, 'utf8');
-    return JSON.parse(raw) as LocalDatabaseState;
+    const parsed = JSON.parse(raw) as LocalDatabaseState;
+    globalThis.__muhiitzLocalStore = parsed;
+    return parsed;
   } catch {
     const seed = createInitialSeed();
-    await fs.mkdir(path.dirname(STORE_PATH), { recursive: true });
-    await fs.writeFile(STORE_PATH, JSON.stringify(seed, null, 2), 'utf8');
+    globalThis.__muhiitzLocalStore = seed;
+    try {
+      await fs.mkdir(path.dirname(STORE_PATH), { recursive: true });
+      await fs.writeFile(STORE_PATH, JSON.stringify(seed, null, 2), 'utf8');
+    } catch {
+      // Fallback safely to in-memory seed if disk is read-only
+    }
     return seed;
   }
 }
 
 async function saveStore(state: LocalDatabaseState): Promise<void> {
-  await fs.mkdir(path.dirname(STORE_PATH), { recursive: true });
-  const tmpPath = `${STORE_PATH}.${crypto.randomUUID()}.tmp`;
-  await fs.writeFile(tmpPath, JSON.stringify(state, null, 2), 'utf8');
-  await fs.rename(tmpPath, STORE_PATH);
+  globalThis.__muhiitzLocalStore = state;
+  try {
+    await fs.mkdir(path.dirname(STORE_PATH), { recursive: true });
+    const tmpPath = `${STORE_PATH}.${crypto.randomUUID()}.tmp`;
+    await fs.writeFile(tmpPath, JSON.stringify(state, null, 2), 'utf8');
+    await fs.rename(tmpPath, STORE_PATH);
+  } catch {
+    // Keep in-memory state if serverless disk write fails
+  }
 }
 
 function withStoreWrite<T>(fn: (state: LocalDatabaseState) => Promise<T> | T): Promise<T> {

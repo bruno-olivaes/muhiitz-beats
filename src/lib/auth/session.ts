@@ -71,7 +71,9 @@ export async function setLocalSessionCookie(payload: Omit<SessionPayload, 'exp'>
     sameSite: 'lax',
     path: '/',
     maxAge: 60 * 60 * 24 * 7,
-    secure: process.env.NODE_ENV === 'production',
+    secure:
+      Boolean(process.env.VERCEL) ||
+      (process.env.NEXT_PUBLIC_APP_URL?.startsWith('https://') ?? false),
   });
 }
 

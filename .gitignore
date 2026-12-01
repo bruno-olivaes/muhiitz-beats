@@ -26,7 +26,8 @@ yarn-error.log*
 
 # local runtime data & private uploads
 /data/local-store.json
-/uploads/
+/uploads/*
+!/uploads/demo/
 /public/uploads/
 
 # typescript

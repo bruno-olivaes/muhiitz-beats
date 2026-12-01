@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import fs from 'fs/promises';
+import os from 'os';
 import path from 'path';
 import { isR2Configured } from '@/lib/env';
 import { createR2PresignedGetUrl, createR2PresignedPutUrl } from './r2';
@@ -62,10 +63,15 @@ export async function createUploadTarget(params: {
   };
 }
 
-export function resolveLocalFilePath(key: string, visibility: 'public' | 'private'): string {
+export function resolveLocalFilePath(
+  key: string,
+  visibility: 'public' | 'private',
+  useTmp = false
+): string {
   const cleanKey = key.replace(/^\/+/, '').replace(/\.\./g, '');
-  const baseDir =
-    visibility === 'public'
+  const baseDir = useTmp
+    ? path.resolve(os.tmpdir(), 'muhiitz-uploads', visibility)
+    : visibility === 'public'
       ? path.resolve(process.cwd(), 'public', 'uploads')
       : path.resolve(process.cwd(), 'uploads');
   const fullPath = path.resolve(baseDir, cleanKey);
@@ -80,7 +86,11 @@ export async function saveLocalUpload(params: {
   visibility: 'public' | 'private';
   buffer: Buffer;
 }): Promise<string> {
-  const target = resolveLocalFilePath(params.key, params.visibility);
+  const target = resolveLocalFilePath(
+    params.key,
+    params.visibility,
+    Boolean(process.env.VERCEL)
+  );
   await fs.mkdir(path.dirname(target), { recursive: true });
   await fs.writeFile(target, params.buffer);
   return params.visibility === 'public' ? `/uploads/${params.key}` : params.key;
@@ -99,6 +109,12 @@ export async function getPrivateDownloadTarget(params: {
     return { type: 'redirect', url };
   }
 
-  const filePath = resolveLocalFilePath(params.key, 'private');
-  return { type: 'local', filePath };
+  const repoPath = resolveLocalFilePath(params.key, 'private', false);
+  try {
+    await fs.access(repoPath);
+    return { type: 'local', filePath: repoPath };
+  } catch {
+    const tmpPath = resolveLocalFilePath(params.key, 'private', true);
+    return { type: 'local', filePath: tmpPath };
+  }
 }
